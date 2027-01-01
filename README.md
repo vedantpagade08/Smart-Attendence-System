@@ -1,119 +1,245 @@
-<div align="center">
+# 🎓 FaceAttend – Smart Face Recognition Attendance System
 
-# 🎓 FaceAttend
+<p align="center">
+  <strong>Automated, Offline-First Face Recognition Attendance for Educational Institutions</strong>
+</p>
 
-**Offline face recognition attendance for schools and colleges.**
-Walk through the door and you're marked. No roll call, no cloud.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-blue?logo=python" />
+  <img src="https://img.shields.io/badge/OpenCV-Face%20Recognition-green?logo=opencv" />
+  <img src="https://img.shields.io/badge/Database-Microsoft%20SQL%20Server-red" />
+  <img src="https://img.shields.io/badge/Platform-Windows-blue?logo=windows" />
+  <img src="https://img.shields.io/badge/License-MIT-brightgreen" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-YuNet%20%2B%20SFace-5C3EE8?logo=opencv&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-Express-CC2927)
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
-![License](https://img.shields.io/badge/License-MIT-green)
+---
 
-</div>
+## 📌 Project Overview
 
-## ✨ Features
+**FaceAttend** is an automated classroom attendance management system that uses computer vision and face recognition to identify students and record their lecture attendance.
 
-| For teachers and admins | Under the hood |
+The system aims to reduce manual attendance work, improve record management and provide an efficient way to monitor student attendance.
+
+Designed with an offline-first approach, FaceAttend uses local processing and a database to manage attendance information.
+
+## 🎯 Problem Statement
+
+Traditional classroom attendance systems often depend on manual roll calls or time-consuming attendance procedures.
+
+These methods can result in:
+- Wasted classroom teaching time.
+- Manual recording errors.
+- Proxy attendance.
+- Difficulty maintaining attendance records.
+- Time-consuming attendance report preparation.
+
+## 💡 Proposed Solution
+
+FaceAttend introduces an automated attendance solution using camera-based face detection and recognition.
+
+The system identifies registered students, records attendance events and provides administrators and teachers with attendance reports through a desktop application.
+
+## ✨ Key Features
+
+### 👤 Face Recognition
+- Camera-based face detection.
+- Face recognition using OpenCV models.
+- Guided multi-pose student enrolment.
+- Duplicate-face checking.
+
+### 📷 Camera Management
+- Camera-based student identification.
+- Entry, exit and re-entry event tracking.
+- Camera configuration options.
+
+### 📊 Attendance Management
+- Automatic attendance event recording.
+- Lecture-wise attendance tracking.
+- Subject-wise attendance summaries.
+- Attendance percentage calculation.
+- Low-attendance student identification.
+
+### 👨‍💼 Administration
+- Admin and teacher accounts.
+- Student management.
+- User authentication.
+- Attendance review functionality.
+- Audit logging.
+
+### 📁 Reports and Backup
+- CSV attendance export.
+- Attendance reports.
+- Database backup functionality.
+- Low-attendance email notifications.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| 🚪 Entry, exit and re-entry from one door camera | On-device YuNet detection and SFace recognition |
-| 📊 Attendance % with a below-75% defaulter list | Presence based on time actually spent in the lecture |
-| 📁 CSV export that opens in Excel | Stores face embeddings, not photos |
-| 🗓️ Lecture timetable with weekly repeats | Multi-pose guided enrolment and duplicate-face check |
-| ✅ Review queue for uncertain events | Audit log for reviews and deletions |
-| 🗑️ Delete a student and their data | Hashed admin password |
-| 📚 Subject-wise attendance % | Consent recorded before enrolment |
-| ✉️ Low-attendance emails | Daily database backup, 7 rolling copies |
+| Python | Main programming language |
+| OpenCV | Face detection and recognition |
+| YuNet | Face detection |
+| SFace | Face recognition |
+| Microsoft SQL Server | Database management |
+| PyODBC | Database connectivity |
+| Tkinter | Desktop graphical interface |
+| NumPy | Numerical processing |
+| Pillow | Image processing |
 
-## 👥 Accounts
+## ⚙️ System Requirements
 
-| Role | Can do |
-|---|---|
-| Admin | Everything, including enrolment, door camera, deletion and the **Users** tab |
-| Teacher | Lectures, today's attendance, summary and CSV export |
+- Windows operating system.
+- Python 3.10 or later.
+- Microsoft SQL Server Express.
+- Microsoft ODBC Driver 18 for SQL Server.
+- Compatible webcam.
+- Internet connection for initial dependency and face-model downloads.
 
-On first launch the app asks you to create the owner account. Add everyone else in the **Users** tab. Admins can change their own email and password there with **Change my login**; if the owner password is forgotten, delete `config_secrets.py` and open the app to create it again. Removed users cannot sign in again; an already open window stays signed in until closed. Roles are enforced by the app, so also restrict direct database access.
+## 🚀 Installation and Setup
 
-## 🧭 How it works
+### 1. Clone the repository
 
-```mermaid
-flowchart LR
-    A[Camera] --> B[YuNet: find face] --> C[SFace: 128-D vector] --> D[Match]
-    D --> E[Door-line crossing] --> F[(SQL Server)] --> G[Reports and CSV]
+```bash
+git clone https://github.com/vedantpagade08/Smart-Attendence-System.git
 ```
 
-## 🖱️ Install on a school PC
+### 2. Open the project directory
 
-Install Python 3.10+ (tick **Add python.exe to PATH**), SQL Server Express and ODBC Driver 18. Then double-click `installer/setup.bat` once. After that, open **FaceAttend** from the desktop icon.
+```bash
+cd Smart-Attendence-System
+```
 
-## 🚀 Quick start (developers)
+### 3. Create a virtual environment
 
-You need Windows, Python 3.10+, SQL Server Express, ODBC Driver 18 and a webcam.
-
-1. Create an empty database in SQL Server: `CREATE DATABASE FaceCollectionTestDB;`
-2. Run:
-
-```bat
-:: or use Code > Download ZIP on this page
-git clone https://github.com/vedantpagade08/FaceAttend.git FaceAttend
-cd FaceAttend
+```bash
 python -m venv venv
+```
+
+### 4. Activate the environment
+
+```bash
 venv\Scripts\activate
+```
+
+### 5. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 6. Download face recognition models
+
+```bash
 python -m scripts.download_models
+```
+
+### 7. Configure SQL Server
+
+Create the database:
+
+```sql
+CREATE DATABASE FaceCollectionTestDB;
+```
+
+Configure the database connection using the application's configuration settings.
+
+### 8. Run FaceAttend
+
+```bash
 python main.py
 ```
 
-Tables are created automatically on first connection.
+## 🏗️ Project Architecture
 
-## ⚙️ Configuration
+```text
+FaceAttend/
+│
+├── assets/
+│   └── faceattend.ico
+│
+├── faceattend/
+│   ├── core/
+│   │   ├── accounts.py
+│   │   ├── attendance_engine.py
+│   │   ├── camera_manager.py
+│   │   ├── database.py
+│   │   ├── face_processor.py
+│   │   ├── reports.py
+│   │   ├── security.py
+│   │   └── backup.py
+│   │
+│   └── ui/
+│       ├── admin_app.py
+│       ├── login_window.py
+│       ├── lecture_page.py
+│       ├── users_page.py
+│       ├── reports_page.py
+│       └── wall_monitor.py
+│
+├── installer/
+├── scripts/
+├── tests/
+├── main.py
+├── run.pyw
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
 
-| Setting | Meaning |
-|---|---|
-| `REG_CAMERA_INDEX`, `ATT_CAMERA_INDEX` | Enrolment and door cameras (environment variables, default 0 and 1) |
-| `SQL_SERVER`, `SQL_DATABASE` | Database location (environment variables) |
-| `INSIDE_IS_RIGHT` | Flip the door direction (`faceattend/core/config.py`) |
-| `MIN_PRESENCE_RATIO`, `REQUIRED_PERCENT` | Attendance rules (`faceattend/core/config.py`) |
+## 🔄 Working Process
 
-## ✉️ Email alerts
+1. Administrator creates an account.
+2. Student information is registered.
+3. Student face enrolment is completed.
+4. Camera captures faces during lecture attendance.
+5. Face recognition identifies registered students.
+6. Attendance events are processed and stored.
+7. Teachers and administrators access attendance reports.
 
-Copy `email_secrets.example.py` to `email_secrets.py` and fill it in (Gmail needs an App Password). An admin then presses **Email low attendance** on the Summary tab. Sending needs internet. A student is emailed at most once every `ALERT_COOLDOWN_DAYS`.
+## 🔐 Security and Privacy
 
-## 💾 Backups
+- Student enrolment includes a consent process.
+- Passwords are hashed.
+- Face embeddings are stored in the database.
+- Database access should be restricted.
+- Biometric information must be handled responsibly.
+- A manual attendance alternative should be available.
 
-The app backs up the database once a day while it is open, keeping one file per weekday. By default it uses SQL Server's backup folder. Set `BACKUP_DIR` to another drive so a disk failure does not take the backups too; the SQL Server service account needs write access there. Backup files contain face data and are not encrypted. Copies made before a student was deleted still hold their data until overwritten.
+**Current limitation:** The application does not yet implement liveness detection, so it should not be treated as a fully spoof-proof attendance system.
 
-## 🔐 Privacy and limitations
+## 🧪 Running Tests
 
-- Get consent before enrolment (the app asks for it). For minors, get it from a parent or guardian and follow your local data protection law.
-- Face embeddings are sensitive biometric data and are **not encrypted by the app**. Restrict database access and use disk encryption.
-- **No liveness detection yet:** a photo or video of a student may be accepted. Do not use it unsupervised or for high-stakes decisions.
-- Accuracy depends on lighting and camera angle and has not been benchmarked. Offer a manual alternative.
-- A lecture with no recognised student is treated as not held.
+Run the existing unit tests using:
 
-## 🗺️ Roadmap
+```bash
+python -m unittest discover -s tests -t . -v
+```
 
-- [ ] Anti-spoofing (liveness) check
-- [ ] SQLite option for zero-setup installs
-- [ ] One-click Windows installer
-- [ ] Manual attendance correction
-- [ ] Automatic scheduling of low-attendance alerts
+## 🚧 Future Improvements
 
-## 📂 Project layout
+- Face anti-spoofing and liveness detection.
+- Improved multi-camera support.
+- Advanced attendance analytics.
+- More flexible database configuration.
+- Enhanced attendance dashboard.
+- Additional reporting functionality.
 
-| Folder | Contents |
-|---|---|
-| `faceattend/core` | Recognition, attendance, database, accounts, reports |
-| `faceattend/ui` | Windows and pages |
-| `scripts` | Model download and database creation |
-| `installer` | Windows setup files |
-| `tests` | Unit tests |
+## 👨‍💻 Developer
 
-## 🧪 Tests
+**Developed by:** Vedant Pagade
 
-`python -m unittest discover -s tests -t . -v`
+**Project:** FaceAttend – Smart Face Recognition Attendance System
+
+**GitHub:** [@vedantpagade08](https://github.com/vedantpagade08)
+
+**Repository:** [Smart-Attendence-System](https://github.com/vedantpagade08/Smart-Attendence-System)
 
 ## 📄 License
 
-MIT. The face models are downloaded from [OpenCV Zoo](https://github.com/opencv/opencv_zoo) under their own licenses.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+---
+
+<p align="center">
+  <strong>FaceAttend – Making Classroom Attendance Smarter with Computer Vision.</strong>
+</p>
