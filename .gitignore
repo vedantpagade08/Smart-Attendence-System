@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+config_secrets.py
+email_secrets.py
+*.bak
+models/*.onnx
+*.csv
+.env
+*.tmp
+*.log
+*.db
+*.jpg
+*.jpeg
+backups/
+*.exe
